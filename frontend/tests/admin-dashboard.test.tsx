@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -180,7 +180,9 @@ describe('Admin Dashboard Page', () => {
     await user.click(screen.getByRole('button', { name: /confirm seats/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('150')).toBeInTheDocument();
+      expect(
+        within(screen.getByRole('table')).getByText('150')
+      ).toBeInTheDocument();
     });
 
     // Delete with confirmation

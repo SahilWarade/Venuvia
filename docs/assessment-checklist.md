@@ -57,7 +57,7 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 | Explore Events dashboard with search & multi-filter | `frontend/src/pages/ExploreEventsPage.tsx` | `frontend/tests/customer-events-bookings.test.tsx` | Done (Phase 6) |
 | Booking modal/flow (quantity, total price, disabled when sold out or past) | `frontend/src/components/BookingModal.tsx`, `EventCard.tsx` | `frontend/tests/customer-events-bookings.test.tsx` | Done (Phase 6) |
 | My Bookings page with Cancel button & confirmation dialog | `frontend/src/pages/MyBookingsPage.tsx` | `frontend/tests/customer-events-bookings.test.tsx` | Done (Phase 6) |
-| Admin Dashboard (Create, Edit, Delete events + Add Seats) | `frontend/src/pages/AdminDashboardPage.tsx` | `frontend/tests/admin.test.tsx` | Pending (Phase 7) |
+| Admin Dashboard (Create, Edit, Delete events + Add Seats) | `frontend/src/pages/AdminDashboardPage.tsx`, `src/components/admin/` | `frontend/tests/admin-dashboard.test.tsx` | Done (Phase 7) |
 
 ## 6. Process, Documentation & Submission Deliverables
 
