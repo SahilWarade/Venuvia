@@ -14,17 +14,17 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 | Persistent relational database (SQLite via Prisma after local PostgreSQL/Docker blocker confirmed) | `backend/prisma/schema.prisma`, `backend/prisma/migrations/` | Prisma migrate & integration tests | Done (Phase 0) |
 | Modular monolith RESTful API (Node.js, TypeScript, Express) | `backend/src/` | Build, lint, unit & integration tests | Done (Phase 0 — skeleton) |
 | SPA Frontend (React, TypeScript, Vite, Tailwind CSS) | `frontend/src/` | Vitest + RTL tests & build | Done (Phase 0 — skeleton) |
-| Isolated test database with cleanup safeguard | `backend/tests/helpers/db.ts` | Integration test suite | Pending (Phase 1) |
+| Isolated test database with cleanup safeguard | `backend/tests/helpers/db.ts` | Integration test suite | Done (Phase 1) |
 
 ## 2. Authentication & Authorization Endpoints
 
 | Requirement | Endpoint / Rule | Implementation Location | Automated Tests | Status |
 |---|---|---|---|---|
-| User registration (hashes password, defaults role to `CUSTOMER`, rejects duplicate email) | `POST /api/auth/register` | `backend/src/modules/auth/` | `backend/tests/integration/auth.test.ts`, `backend/tests/unit/auth.service.test.ts` | Pending (Phase 1) |
-| User login (verifies password hash, returns signed JWT + safe user DTO) | `POST /api/auth/login` | `backend/src/modules/auth/` | `backend/tests/integration/auth.test.ts` | Pending (Phase 1) |
-| JWT authentication middleware & role authorization middleware | `Authorization: Bearer <token>`, `ADMIN` vs `CUSTOMER` | `backend/src/middleware/auth.middleware.ts` | `backend/tests/integration/auth.test.ts` | Pending (Phase 1) |
-| Prevent role escalation via registration payload | Ignore/reject `role` in register body | `backend/src/modules/auth/` | `backend/tests/integration/auth.test.ts` | Pending (Phase 1) |
-| Secure admin seed mechanism | `backend/prisma/seed.ts` | `backend/prisma/seed.ts` | Seed verification | Pending (Phase 1) |
+| User registration (hashes password, defaults role to `CUSTOMER`, rejects duplicate email) | `POST /api/auth/register` | `backend/src/modules/auth/` | `backend/tests/integration/auth.register.test.ts` | Done (Phase 1) |
+| User login (verifies password hash, returns signed JWT + safe user DTO) | `POST /api/auth/login` | `backend/src/modules/auth/` | `backend/tests/integration/auth.login.test.ts` | Done (Phase 1) |
+| JWT authentication middleware & role authorization middleware | `Authorization: Bearer <token>`, `ADMIN` vs `CUSTOMER` | `backend/src/middleware/auth.middleware.ts` | `backend/tests/unit/auth.middleware.test.ts` | Done (Phase 1) |
+| Prevent role escalation via registration payload | Ignore/reject `role` in register body | `backend/src/modules/auth/` | `backend/tests/integration/auth.register.test.ts` | Done (Phase 1) |
+| Secure admin seed mechanism | `backend/prisma/seed.ts` | `backend/prisma/seed.ts` | Verified via `npm run prisma:seed` | Done (Phase 1) |
 
 ## 3. Event Management Endpoints
 
