@@ -1,11 +1,12 @@
 import { Prisma, type Event } from '@prisma/client';
 import { prisma } from '../../config/prisma';
 import { getNow } from '../../utils/clock';
-import { conflict } from '../../utils/errors';
+import { conflict, notFound } from '../../utils/errors';
 import { inrToPaise, paiseToInr } from '../../utils/money';
 import type {
   CreateEventInput,
   SearchEventsFilters,
+  UpdateEventInput,
 } from './events.validation';
 
 export interface EventDto {
@@ -40,6 +41,22 @@ export function toEventDto(event: Event): EventDto {
   };
 }
 
+function throwIfDuplicateEventCodeError(
+  error: unknown,
+  eventCode: string | undefined
+): never {
+  if (
+    error instanceof Prisma.PrismaClientKnownRequestError &&
+    error.code === 'P2002'
+  ) {
+    throw conflict(
+      `An event with code "${eventCode ?? ''}" already exists.`,
+      'EVENT_CODE_EXISTS'
+    );
+  }
+  throw error;
+}
+
 export async function createEvent(input: CreateEventInput): Promise<EventDto> {
   const existing = await prisma.event.findUnique({
     where: { eventCode: input.eventCode },
@@ -69,16 +86,7 @@ export async function createEvent(input: CreateEventInput): Promise<EventDto> {
 
     return toEventDto(event);
   } catch (error) {
-    if (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === 'P2002'
-    ) {
-      throw conflict(
-        `An event with code "${input.eventCode}" already exists.`,
-        'EVENT_CODE_EXISTS'
-      );
-    }
-    throw error;
+    throwIfDuplicateEventCodeError(error, input.eventCode);
   }
 }
 
@@ -138,4 +146,79 @@ export async function searchEvents(
   });
 
   return events.map(toEventDto);
+}
+
+export async function updateEvent(
+  eventId: string,
+  input: UpdateEventInput
+): Promise<EventDto> {
+  const existing = await prisma.event.findFirst({
+    where: { id: eventId, deletedAt: null },
+  });
+
+  if (!existing) {
+    throw notFound('Event not found.', 'EVENT_NOT_FOUND');
+  }
+
+  if (input.eventCode && input.eventCode !== existing.eventCode) {
+    const conflicting = await prisma.event.findUnique({
+      where: { eventCode: input.eventCode },
+    });
+    if (conflicting && conflicting.id !== eventId) {
+      throw conflict(
+        `An event with code "${input.eventCode}" already exists.`,
+        'EVENT_CODE_EXISTS'
+      );
+    }
+  }
+
+  try {
+    const updated = await prisma.event.update({
+      where: { id: eventId },
+      data: {
+        ...(input.eventCode !== undefined
+          ? { eventCode: input.eventCode }
+          : {}),
+        ...(input.name !== undefined ? { name: input.name } : {}),
+        ...(input.venue !== undefined ? { venue: input.venue } : {}),
+        ...(input.category !== undefined ? { category: input.category } : {}),
+        ...(input.dateTime !== undefined
+          ? { dateTime: new Date(input.dateTime) }
+          : {}),
+        ...(input.ticketPrice !== undefined
+          ? { ticketPricePaise: inrToPaise(input.ticketPrice) }
+          : {}),
+        ...(input.seatsAvailable !== undefined
+          ? { seatsAvailable: input.seatsAvailable }
+          : {}),
+        ...(input.description !== undefined
+          ? { description: input.description }
+          : {}),
+        ...(input.imageUrl !== undefined ? { imageUrl: input.imageUrl } : {}),
+      },
+    });
+
+    return toEventDto(updated);
+  } catch (error) {
+    throwIfDuplicateEventCodeError(error, input.eventCode);
+  }
+}
+
+export async function deleteEvent(
+  eventId: string
+): Promise<{ deletedId: string }> {
+  const existing = await prisma.event.findFirst({
+    where: { id: eventId, deletedAt: null },
+  });
+
+  if (!existing) {
+    throw notFound('Event not found.', 'EVENT_NOT_FOUND');
+  }
+
+  await prisma.event.update({
+    where: { id: eventId },
+    data: { deletedAt: getNow() },
+  });
+
+  return { deletedId: eventId };
 }

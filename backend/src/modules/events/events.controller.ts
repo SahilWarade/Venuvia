@@ -1,12 +1,15 @@
 import type { NextFunction, Request, Response } from 'express';
 import {
   createEvent,
+  deleteEvent,
   listUpcomingEvents,
   searchEvents,
+  updateEvent,
 } from './events.service';
 import {
   createEventSchema,
   searchEventsSchema,
+  updateEventSchema,
 } from './events.validation';
 
 export async function createEventHandler(
@@ -56,6 +59,41 @@ export async function searchEventsHandler(
     res.status(200).json({
       success: true,
       data: { events },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function updateEventHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const input = updateEventSchema.parse(req.body);
+    const event = await updateEvent(req.params.id, input);
+
+    res.status(200).json({
+      success: true,
+      data: { event },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function deleteEventHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const result = await deleteEvent(req.params.id);
+
+    res.status(200).json({
+      success: true,
+      data: result,
     });
   } catch (err) {
     next(err);

@@ -173,3 +173,11 @@ export const searchEventsSchema = z
   }));
 
 export type SearchEventsFilters = z.infer<typeof searchEventsSchema>;
+
+export const updateEventSchema = createEventSchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: 'At least one field must be provided for update.',
+  });
+
+export type UpdateEventInput = z.infer<typeof updateEventSchema>;
