@@ -30,11 +30,11 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 
 | Requirement | Endpoint / Rule | Implementation Location | Automated Tests | Status |
 |---|---|---|---|---|
-| Create event (Admin only, unique `eventCode`) | `POST /api/events` | `backend/src/modules/events/` | `backend/tests/integration/events.test.ts` | Pending (Phase 2) |
-| List upcoming non-deleted events (Protected) | `GET /api/events` | `backend/src/modules/events/` | `backend/tests/integration/events.test.ts` | Pending (Phase 2) |
-| Search & filter events by name, venue, category, date range, price range | `GET /api/events/search` | `backend/src/modules/events/` | `backend/tests/integration/events.test.ts` | Pending (Phase 2) |
-| Update event (Admin only, allows keeping own code, rejects others' code) | `PUT /api/events/:id` | `backend/src/modules/events/` | `backend/tests/integration/events.test.ts` | Pending (Phase 2) |
-| Delete event (Admin only, preserves booking history via soft delete) | `DELETE /api/events/:id` | `backend/src/modules/events/` | `backend/tests/integration/events.test.ts` | Pending (Phase 2) |
+| Create event (Admin only, unique `eventCode`) | `POST /api/events` | `backend/src/modules/events/` | `backend/tests/integration/events.create.test.ts` | Done (Phase 2) |
+| List upcoming non-deleted events (Protected) | `GET /api/events` | `backend/src/modules/events/` | `backend/tests/integration/events.search.test.ts` | Done (Phase 2) |
+| Search & filter events by name, venue, category, date range, price range | `GET /api/events/search` | `backend/src/modules/events/` | `backend/tests/integration/events.search.test.ts` | Done (Phase 2) |
+| Update event (Admin only, allows keeping own code, rejects others' code) | `PUT /api/events/:id` | `backend/src/modules/events/` | `backend/tests/integration/events.mutate.test.ts` | Done (Phase 2) |
+| Delete event (Admin only, preserves booking history via soft delete) | `DELETE /api/events/:id` | `backend/src/modules/events/` | `backend/tests/integration/events.mutate.test.ts` | Done (Phase 2) |
 
 ## 4. Booking & Seat Management Endpoints + Business Rules
 
