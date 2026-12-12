@@ -1,8 +1,9 @@
 import { Prisma, Role, type User } from '@prisma/client';
 import bcrypt from 'bcryptjs';
 import { prisma } from '../../config/prisma';
-import { conflict } from '../../utils/errors';
-import type { RegisterInput } from './auth.validation';
+import { conflict, unauthorized } from '../../utils/errors';
+import { signAuthToken } from '../../utils/jwt';
+import type { LoginInput, RegisterInput } from './auth.validation';
 
 export interface SafeUser {
   id: string;
@@ -63,4 +64,41 @@ export async function registerUser(input: RegisterInput): Promise<SafeUser> {
     }
     throw error;
   }
+}
+
+export interface AuthResult {
+  token: string;
+  user: SafeUser;
+}
+
+export async function loginUser(input: LoginInput): Promise<AuthResult> {
+  const user = await prisma.user.findUnique({
+    where: { email: input.email },
+  });
+
+  if (!user) {
+    throw unauthorized(
+      'Invalid email or password.',
+      'INVALID_CREDENTIALS'
+    );
+  }
+
+  const passwordValid = await bcrypt.compare(input.password, user.passwordHash);
+  if (!passwordValid) {
+    throw unauthorized(
+      'Invalid email or password.',
+      'INVALID_CREDENTIALS'
+    );
+  }
+
+  const token = signAuthToken({
+    sub: user.id,
+    email: user.email,
+    role: user.role,
+  });
+
+  return {
+    token,
+    user: toSafeUser(user),
+  };
 }

@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
-import { registerUser } from './auth.service';
-import { registerSchema } from './auth.validation';
+import { loginUser, registerUser } from './auth.service';
+import { loginSchema, registerSchema } from './auth.validation';
 
 export async function registerHandler(
   req: Request,
@@ -14,6 +14,24 @@ export async function registerHandler(
     res.status(201).json({
       success: true,
       data: { user },
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function loginHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const input = loginSchema.parse(req.body);
+    const result = await loginUser(input);
+
+    res.status(200).json({
+      success: true,
+      data: result,
     });
   } catch (err) {
     next(err);
