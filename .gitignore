@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment files (keep .env.example committed)
+.env
+.env.local
+.env.test
+.env.*.local
+
+# SQLite local database files (migrations remain tracked)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs and OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Git bundles
+*.bundle
+
+# Editor artifacts
+.vscode/*
+!.vscode/extensions.json
