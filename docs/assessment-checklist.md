@@ -40,9 +40,9 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 
 | Requirement | Endpoint / Rule | Implementation Location | Automated Tests | Status |
 |---|---|---|---|---|
-| Book tickets (`tickets >= 1` whole number, `<= seatsAvailable`, not past/at start, not deleted) | `POST /api/events/:id/book` | `backend/src/modules/bookings/` | `backend/tests/integration/bookings.test.ts` | Pending (Phase 3) |
-| Booking stores user, event, tickets, immutable total price (`price * tickets`), bookedAt, `CONFIRMED` | `POST /api/events/:id/book` | `backend/src/modules/bookings/` | `backend/tests/integration/bookings.test.ts` | Pending (Phase 3) |
-| Concurrency protection against overselling | Atomic transaction / conditional update | `backend/src/modules/bookings/` | `backend/tests/integration/bookings.concurrency.test.ts` | Pending (Phase 3) |
+| Book tickets (`tickets >= 1` whole number, `<= seatsAvailable`, not past/at start, not deleted) | `POST /api/events/:id/book` | `backend/src/modules/bookings/` | `backend/tests/integration/bookings.create.test.ts`, `bookings.rules-and-concurrency.test.ts` | Done (Phase 3) |
+| Booking stores user, event, tickets, immutable total price (`price * tickets`), bookedAt, `CONFIRMED` | `POST /api/events/:id/book` | `backend/src/modules/bookings/` | `backend/tests/integration/bookings.create.test.ts`, `bookings.rules-and-concurrency.test.ts` | Done (Phase 3) |
+| Concurrency protection against overselling | Atomic transaction / conditional update | `backend/src/modules/bookings/` | `backend/tests/integration/bookings.rules-and-concurrency.test.ts` | Done (Phase 3) |
 | View authenticated user's bookings | `GET /api/bookings/me` | `backend/src/modules/bookings/` | `backend/tests/integration/bookings.test.ts` | Pending (Phase 4) |
 | Cancel booking (owner only, before start, atomic seat restoration, no double-cancel) | `POST /api/bookings/:id/cancel` | `backend/src/modules/bookings/` | `backend/tests/integration/cancellations.test.ts` | Pending (Phase 4) |
 | Add seats to event (Admin only, positive whole number) | `POST /api/events/:id/add-seats` | `backend/src/modules/events/` | `backend/tests/integration/events.seats.test.ts` | Pending (Phase 4) |
