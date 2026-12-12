@@ -222,3 +222,25 @@ export async function deleteEvent(
 
   return { deletedId: eventId };
 }
+
+export async function addSeatsToEvent(
+  eventId: string,
+  seats: number
+): Promise<EventDto> {
+  const result = await prisma.event.updateMany({
+    where: { id: eventId, deletedAt: null },
+    data: {
+      seatsAvailable: { increment: seats },
+    },
+  });
+
+  if (result.count === 0) {
+    throw notFound('Event not found.', 'EVENT_NOT_FOUND');
+  }
+
+  const updated = await prisma.event.findUniqueOrThrow({
+    where: { id: eventId },
+  });
+
+  return toEventDto(updated);
+}

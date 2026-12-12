@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import {
+  addSeatsToEvent,
   createEvent,
   deleteEvent,
   listUpcomingEvents,
@@ -7,6 +8,7 @@ import {
   updateEvent,
 } from './events.service';
 import {
+  addSeatsSchema,
   createEventSchema,
   searchEventsSchema,
   updateEventSchema,
@@ -94,6 +96,24 @@ export async function deleteEventHandler(
     res.status(200).json({
       success: true,
       data: result,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function addSeatsHandler(
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> {
+  try {
+    const input = addSeatsSchema.parse(req.body);
+    const event = await addSeatsToEvent(req.params.id, input.seats);
+
+    res.status(200).json({
+      success: true,
+      data: { event },
     });
   } catch (err) {
     next(err);

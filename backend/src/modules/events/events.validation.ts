@@ -181,3 +181,15 @@ export const updateEventSchema = createEventSchema
   });
 
 export type UpdateEventInput = z.infer<typeof updateEventSchema>;
+
+export const addSeatsSchema = z.object({
+  seats: z
+    .number({
+      required_error: 'Number of seats is required.',
+      invalid_type_error: 'Seats must be a whole number.',
+    })
+    .int('Seats must be a whole number.')
+    .min(1, 'At least 1 seat must be added.'),
+});
+
+export type AddSeatsInput = z.infer<typeof addSeatsSchema>;
