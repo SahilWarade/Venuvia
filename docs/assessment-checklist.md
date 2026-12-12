@@ -52,11 +52,11 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 | Requirement | Implementation Location | Automated Tests | Status |
 |---|---|---|---|
 | Design system, routing, auth context, protected routes, responsive navbar & footer | `frontend/src/` | `frontend/tests/foundation.test.tsx` | Done (Phase 5) |
-| Public landing page ("Life is better live.") | `frontend/src/pages/LandingPage.tsx` | `frontend/tests/` | Pending (Phase 6) |
-| Registration & Login forms with validation & password toggle | `frontend/src/pages/RegisterPage.tsx`, `LoginPage.tsx` | `frontend/tests/auth.test.tsx` | Pending (Phase 6) |
-| Explore Events dashboard with search & multi-filter | `frontend/src/pages/ExploreEventsPage.tsx` | `frontend/tests/events.test.tsx` | Pending (Phase 6) |
-| Booking modal/flow (quantity, total price, disabled when sold out or past) | `frontend/src/components/BookingModal.tsx` | `frontend/tests/booking.test.tsx` | Pending (Phase 6) |
-| My Bookings page with Cancel button & confirmation dialog | `frontend/src/pages/MyBookingsPage.tsx` | `frontend/tests/bookings.test.tsx` | Pending (Phase 6) |
+| Public landing page ("Life is better live.") | `frontend/src/pages/LandingPage.tsx` | `frontend/tests/smoke.test.tsx` | Done (Phase 6) |
+| Registration & Login forms with validation & password toggle | `frontend/src/pages/RegisterPage.tsx`, `LoginPage.tsx` | `frontend/tests/customer-auth.test.tsx` | Done (Phase 6) |
+| Explore Events dashboard with search & multi-filter | `frontend/src/pages/ExploreEventsPage.tsx` | `frontend/tests/customer-events-bookings.test.tsx` | Done (Phase 6) |
+| Booking modal/flow (quantity, total price, disabled when sold out or past) | `frontend/src/components/BookingModal.tsx`, `EventCard.tsx` | `frontend/tests/customer-events-bookings.test.tsx` | Done (Phase 6) |
+| My Bookings page with Cancel button & confirmation dialog | `frontend/src/pages/MyBookingsPage.tsx` | `frontend/tests/customer-events-bookings.test.tsx` | Done (Phase 6) |
 | Admin Dashboard (Create, Edit, Delete events + Add Seats) | `frontend/src/pages/AdminDashboardPage.tsx` | `frontend/tests/admin.test.tsx` | Pending (Phase 7) |
 
 ## 6. Process, Documentation & Submission Deliverables
