@@ -1,8 +1,12 @@
 import { Prisma, type Event } from '@prisma/client';
 import { prisma } from '../../config/prisma';
+import { getNow } from '../../utils/clock';
 import { conflict } from '../../utils/errors';
 import { inrToPaise, paiseToInr } from '../../utils/money';
-import type { CreateEventInput } from './events.validation';
+import type {
+  CreateEventInput,
+  SearchEventsFilters,
+} from './events.validation';
 
 export interface EventDto {
   id: string;
@@ -76,4 +80,62 @@ export async function createEvent(input: CreateEventInput): Promise<EventDto> {
     }
     throw error;
   }
+}
+
+export async function listUpcomingEvents(): Promise<EventDto[]> {
+  const events = await prisma.event.findMany({
+    where: {
+      deletedAt: null,
+      dateTime: {
+        gt: getNow(),
+      },
+    },
+    orderBy: {
+      dateTime: 'asc',
+    },
+  });
+
+  return events.map(toEventDto);
+}
+
+export async function searchEvents(
+  filters: SearchEventsFilters
+): Promise<EventDto[]> {
+  const dateConditions: Prisma.EventWhereInput[] = [
+    { dateTime: { gt: getNow() } },
+  ];
+
+  if (filters.startDate) {
+    dateConditions.push({ dateTime: { gte: filters.startDate } });
+  }
+  if (filters.endDate) {
+    dateConditions.push({ dateTime: { lte: filters.endDate } });
+  }
+
+  const priceConditions: Prisma.EventWhereInput[] = [];
+  if (filters.minPrice !== undefined) {
+    priceConditions.push({
+      ticketPricePaise: { gte: inrToPaise(filters.minPrice) },
+    });
+  }
+  if (filters.maxPrice !== undefined) {
+    priceConditions.push({
+      ticketPricePaise: { lte: inrToPaise(filters.maxPrice) },
+    });
+  }
+
+  const events = await prisma.event.findMany({
+    where: {
+      deletedAt: null,
+      AND: [...dateConditions, ...priceConditions],
+      ...(filters.name ? { name: { contains: filters.name } } : {}),
+      ...(filters.venue ? { venue: { contains: filters.venue } } : {}),
+      ...(filters.category ? { category: filters.category } : {}),
+    },
+    orderBy: {
+      dateTime: 'asc',
+    },
+  });
+
+  return events.map(toEventDto);
 }

@@ -73,3 +73,103 @@ export const createEventSchema = z.object({
 });
 
 export type CreateEventInput = z.infer<typeof createEventSchema>;
+
+function parseDateQueryParam(value: string, boundary: 'start' | 'end'): Date {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const suffix = boundary === 'start' ? 'T00:00:00.000Z' : 'T23:59:59.999Z';
+    return new Date(`${value}${suffix}`);
+  }
+  return new Date(value);
+}
+
+const optionalNonEmptyString = z
+  .string()
+  .trim()
+  .optional()
+  .transform((val) => (val === '' ? undefined : val));
+
+const optionalPriceQuery = z
+  .string()
+  .trim()
+  .optional()
+  .transform((val) => (val === '' ? undefined : val))
+  .refine(
+    (val) => {
+      if (val === undefined) return true;
+      const num = Number(val);
+      return Number.isFinite(num) && num >= 0;
+    },
+    { message: 'Price filter must be a non-negative number.' }
+  )
+  .transform((val) => (val === undefined ? undefined : Number(val)));
+
+export const searchEventsSchema = z
+  .object({
+    name: optionalNonEmptyString,
+    venue: optionalNonEmptyString,
+    category: optionalNonEmptyString.refine(
+      (val) => {
+        if (val === undefined) return true;
+        return EVENT_CATEGORIES.some(
+          (cat) => cat.toLowerCase() === val.toLowerCase()
+        );
+      },
+      {
+        message: `Category must be one of: ${EVENT_CATEGORIES.join(', ')}.`,
+      }
+    ).transform((val) => {
+      if (val === undefined) return undefined;
+      return EVENT_CATEGORIES.find(
+        (cat) => cat.toLowerCase() === val.toLowerCase()
+      );
+    }),
+    startDate: optionalNonEmptyString.refine(
+      (val) => val === undefined || !Number.isNaN(Date.parse(val)),
+      { message: 'startDate must be a valid date.' }
+    ),
+    endDate: optionalNonEmptyString.refine(
+      (val) => val === undefined || !Number.isNaN(Date.parse(val)),
+      { message: 'endDate must be a valid date.' }
+    ),
+    minPrice: optionalPriceQuery,
+    maxPrice: optionalPriceQuery,
+  })
+  .superRefine((data, ctx) => {
+    if (data.startDate && data.endDate) {
+      const start = parseDateQueryParam(data.startDate, 'start');
+      const end = parseDateQueryParam(data.endDate, 'end');
+      if (start > end) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['startDate'],
+          message: 'startDate cannot be after endDate.',
+        });
+      }
+    }
+    if (
+      data.minPrice !== undefined &&
+      data.maxPrice !== undefined &&
+      data.minPrice > data.maxPrice
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['minPrice'],
+        message: 'minPrice cannot exceed maxPrice.',
+      });
+    }
+  })
+  .transform((data) => ({
+    name: data.name,
+    venue: data.venue,
+    category: data.category,
+    startDate: data.startDate
+      ? parseDateQueryParam(data.startDate, 'start')
+      : undefined,
+    endDate: data.endDate
+      ? parseDateQueryParam(data.endDate, 'end')
+      : undefined,
+    minPrice: data.minPrice,
+    maxPrice: data.maxPrice,
+  }));
+
+export type SearchEventsFilters = z.infer<typeof searchEventsSchema>;
