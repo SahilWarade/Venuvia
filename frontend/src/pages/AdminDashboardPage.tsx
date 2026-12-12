@@ -198,16 +198,16 @@ export function AdminDashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-brand-muted">
-                  <th className="py-3.5 px-4">Event</th>
-                  <th className="py-3.5 px-4">Category</th>
-                  <th className="py-3.5 px-4">Date & Time</th>
-                  <th className="py-3.5 px-4">Price</th>
-                  <th className="py-3.5 px-4">Seats</th>
-                  <th className="py-3.5 px-4 text-right">Actions</th>
+                <tr className="bg-stone-50 border-b border-brand-border text-xs font-semibold uppercase tracking-wider text-brand-muted">
+                  <th className="py-3 px-3">Event</th>
+                  <th className="py-3 px-3">Category</th>
+                  <th className="py-3 px-3">Date & Time</th>
+                  <th className="py-3 px-3">Price</th>
+                  <th className="py-3 px-3">Seats</th>
+                  <th className="py-3 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-stone-100 text-sm">
                 {events.map((ev) => {
                   const availability = getEventAvailability(ev);
                   const statusBadge =
@@ -218,38 +218,38 @@ export function AdminDashboardPage() {
                         : 'bg-emerald-50 text-emerald-800';
 
                   return (
-                    <tr key={ev.id} className="hover:bg-slate-50/70">
-                      <td className="py-4 px-4">
+                    <tr key={ev.id} className="hover:bg-stone-50/70">
+                      <td className="py-3.5 px-3">
                         <p className="font-bold text-brand-navy">{ev.name}</p>
                         <p className="text-xs text-brand-muted">
                           <span className="font-mono">{ev.eventCode}</span> ·{' '}
                           {ev.venue}
                         </p>
                       </td>
-                      <td className="py-4 px-4">
+                      <td className="py-3.5 px-3 whitespace-nowrap">
                         <span className="px-2.5 py-1 rounded-full bg-brand-sage text-brand-primary text-xs font-semibold">
                           {ev.category}
                         </span>
                       </td>
-                      <td className="py-4 px-4 text-brand-muted whitespace-nowrap">
+                      <td className="py-3.5 px-3 text-xs text-brand-muted whitespace-nowrap">
                         {formatEventDateTime(ev.dateTime)}
                       </td>
-                      <td className="py-4 px-4 font-semibold text-brand-navy whitespace-nowrap">
+                      <td className="py-3.5 px-3 font-semibold text-brand-navy whitespace-nowrap">
                         {formatInr(ev.ticketPrice)}
                       </td>
-                      <td className="py-4 px-4 whitespace-nowrap">
+                      <td className="py-3.5 px-3 whitespace-nowrap">
                         <span
                           className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${statusBadge}`}
                         >
                           {ev.seatsAvailable}
                         </span>
                       </td>
-                      <td className="py-4 px-4">
-                        <div className="flex items-center justify-end gap-2">
+                      <td className="py-3.5 px-3 whitespace-nowrap">
+                        <div className="flex items-center justify-end gap-1.5">
                           <button
                             type="button"
                             onClick={() => setSeatsTarget(ev)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-brand-navy hover:bg-slate-100"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy hover:bg-stone-100"
                           >
                             <PlusCircle className="w-3.5 h-3.5 text-brand-primary" />
                             Add Seats
@@ -260,7 +260,7 @@ export function AdminDashboardPage() {
                               setEditingEvent(ev);
                               setFormOpen(true);
                             }}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-brand-navy hover:bg-slate-100"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy hover:bg-stone-100"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                             Edit

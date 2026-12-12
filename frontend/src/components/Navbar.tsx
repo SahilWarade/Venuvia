@@ -24,7 +24,7 @@ export function Navbar() {
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+    `inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
       isActive
         ? 'bg-brand-sage text-brand-primary font-semibold'
         : 'text-brand-navy hover:bg-stone-100'
@@ -36,11 +36,11 @@ export function Navbar() {
         <div className="h-16 flex items-center justify-between gap-4">
           <Link
             to="/"
-            className="flex items-center gap-2.5 text-brand-navy hover:opacity-90"
+            className="flex items-center gap-2.5 text-brand-navy hover:opacity-90 shrink-0"
             onClick={() => setMobileOpen(false)}
           >
             <VenuviaLogo className="w-9 h-9 shrink-0" />
-            <div className="leading-tight">
+            <div className="leading-tight whitespace-nowrap">
               <span className="text-lg font-extrabold tracking-tight block">
                 Venuvia
               </span>
@@ -52,7 +52,7 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-1"
           >
             <NavLink to="/events" className={navLinkClass}>
               <CalendarSearch className="w-4 h-4" />
@@ -74,7 +74,7 @@ export function Navbar() {
             )}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             {isAuthenticated && user ? (
               <>
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-100 border border-brand-border text-sm text-brand-navy">
@@ -120,7 +120,7 @@ export function Navbar() {
             aria-label="Toggle navigation"
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-lg text-brand-navy hover:bg-slate-100"
+            className="lg:hidden p-2 rounded-lg text-brand-navy hover:bg-slate-100"
           >
             {mobileOpen ? (
               <X className="w-6 h-6" />
@@ -131,7 +131,7 @@ export function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden py-4 border-t border-slate-200 space-y-2">
+          <div className="lg:hidden py-4 border-t border-slate-200 space-y-2">
             <Link
               to="/events"
               onClick={() => setMobileOpen(false)}
