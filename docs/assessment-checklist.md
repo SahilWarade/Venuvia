@@ -51,7 +51,7 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 
 | Requirement | Implementation Location | Automated Tests | Status |
 |---|---|---|---|
-| Design system, routing, auth context, protected routes, responsive navbar & footer | `frontend/src/` | `frontend/tests/` | Pending (Phase 5) |
+| Design system, routing, auth context, protected routes, responsive navbar & footer | `frontend/src/` | `frontend/tests/foundation.test.tsx` | Done (Phase 5) |
 | Public landing page ("Life is better live.") | `frontend/src/pages/LandingPage.tsx` | `frontend/tests/` | Pending (Phase 6) |
 | Registration & Login forms with validation & password toggle | `frontend/src/pages/RegisterPage.tsx`, `LoginPage.tsx` | `frontend/tests/auth.test.tsx` | Pending (Phase 6) |
 | Explore Events dashboard with search & multi-filter | `frontend/src/pages/ExploreEventsPage.tsx` | `frontend/tests/events.test.tsx` | Pending (Phase 6) |

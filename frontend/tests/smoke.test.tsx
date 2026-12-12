@@ -2,10 +2,12 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import App from '../src/App';
 
-describe('Frontend setup smoke test', () => {
-  it('renders Venuvia brand title and tagline', () => {
+describe('Frontend application shell', () => {
+  it('renders Venuvia branding and landing headline', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Venuvia' })).toBeInTheDocument();
-    expect(screen.getByText('Where Experiences Begin.')).toBeInTheDocument();
+    expect(screen.getAllByText('Venuvia').length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('heading', { name: /life is better live\./i })
+    ).toBeInTheDocument();
   });
 });
