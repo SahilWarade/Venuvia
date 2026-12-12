@@ -28,24 +28,24 @@ export function LandingPage() {
 
   return (
     <div className="space-y-20 pb-16">
-      <section className="relative overflow-hidden bg-brand-navy text-white">
+      <section className="relative overflow-hidden bg-brand-navy text-brand-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-amber text-xs font-semibold tracking-wide uppercase">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/25 text-amber-300 text-xs font-semibold tracking-wide uppercase">
               <Sparkles className="w-3.5 h-3.5" />
               Venuvia Ticketing Platform
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
               Life is better live.
             </h1>
-            <p className="text-lg text-slate-300 max-w-2xl leading-relaxed">
+            <p className="text-lg text-stone-300 max-w-2xl leading-relaxed">
               Discover extraordinary events. Book your next experience. Make
               memories that matter.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 to="/events"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-violet hover:bg-violet-600 text-white font-semibold text-sm transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-primary hover:bg-emerald-800 text-white font-semibold text-sm transition-colors shadow-sm"
               >
                 Explore Events
                 <ArrowRight className="w-4 h-4" />
@@ -53,14 +53,14 @@ export function LandingPage() {
               {isAuthenticated ? (
                 <Link
                   to="/bookings"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-600 hover:border-slate-400 text-white font-semibold text-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-stone-500 hover:border-amber-300 text-brand-surface font-semibold text-sm transition-colors"
                 >
                   My Bookings
                 </Link>
               ) : (
                 <Link
                   to="/register"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-600 hover:border-slate-400 text-white font-semibold text-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-stone-500 hover:border-amber-300 text-brand-surface font-semibold text-sm transition-colors"
                 >
                   Get Started
                 </Link>
@@ -69,13 +69,13 @@ export function LandingPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-slate-800/80 border border-slate-700 p-6 space-y-5 shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-700 pb-4">
+            <div className="rounded-2xl bg-[#1A2E27] border border-emerald-900/70 p-6 space-y-5 shadow-xl">
+              <div className="flex items-center justify-between border-b border-emerald-900/80 pb-4">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-brand-amber font-semibold">
+                  <p className="text-xs uppercase tracking-wider text-amber-300 font-semibold">
                     Sample Pass Preview
                   </p>
-                  <p className="text-lg font-bold mt-1">
+                  <p className="text-lg font-bold mt-1 text-white">
                     Confirmed Seat Allocation
                   </p>
                 </div>
@@ -85,23 +85,23 @@ export function LandingPage() {
               </div>
 
               <div className="space-y-3 text-sm">
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-stone-300">
                   <span>Real-time seat checks</span>
                   <span className="font-semibold text-white">Transactional</span>
                 </div>
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-stone-300">
                   <span>Transparent pricing</span>
                   <span className="font-semibold text-white">INR (₹)</span>
                 </div>
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-stone-300">
                   <span>Pre-event cancellation</span>
                   <span className="font-semibold text-white">1-Click Refund</span>
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-slate-700 flex items-center justify-between text-xs text-slate-400">
+              <div className="pt-2 border-t border-emerald-900/80 flex items-center justify-between text-xs text-stone-400">
                 <span>Sign in to browse live upcoming events</span>
-                <span className="text-brand-amber font-semibold">VNV Pass</span>
+                <span className="text-amber-300 font-semibold">VNV Pass</span>
               </div>
             </div>
           </div>
@@ -124,13 +124,13 @@ export function LandingPage() {
             <Link
               key={name}
               to={`/events?category=${encodeURIComponent(name)}`}
-              className="group rounded-2xl bg-white border border-slate-200 p-6 hover:border-brand-violet hover:shadow-md transition-all flex items-start gap-4"
+              className="group rounded-2xl bg-white border border-brand-border p-6 hover:border-brand-primary hover:shadow-md transition-all flex items-start gap-4"
             >
-              <div className="w-11 h-11 rounded-xl bg-violet-50 text-brand-violet flex items-center justify-center shrink-0 group-hover:bg-brand-violet group-hover:text-white transition-colors">
+              <div className="w-11 h-11 rounded-xl bg-brand-sage text-brand-primary flex items-center justify-center shrink-0 group-hover:bg-brand-primary group-hover:text-white transition-colors">
                 <Icon className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-bold text-brand-navy group-hover:text-brand-violet transition-colors">
+                <h3 className="font-bold text-brand-navy group-hover:text-brand-primary transition-colors">
                   {name}
                 </h3>
                 <p className="text-sm text-brand-muted mt-1">{desc}</p>
@@ -141,9 +141,9 @@ export function LandingPage() {
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-white border border-slate-200 p-8 sm:p-10 grid md:grid-cols-3 gap-8">
+        <div className="rounded-3xl bg-white border border-brand-border p-8 sm:p-10 grid md:grid-cols-3 gap-8">
           <div className="space-y-2">
-            <TicketCheck className="w-7 h-7 text-brand-violet" />
+            <TicketCheck className="w-7 h-7 text-brand-primary" />
             <h3 className="font-bold text-lg text-brand-navy">
               Zero Overselling
             </h3>

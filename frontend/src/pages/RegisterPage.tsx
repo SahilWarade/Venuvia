@@ -74,7 +74,7 @@ export function RegisterPage() {
           </p>
           <Link
             to="/login"
-            className="inline-flex w-full justify-center items-center px-5 py-3 rounded-xl bg-brand-violet hover:bg-violet-800 text-white text-sm font-semibold transition-colors"
+            className="inline-flex w-full justify-center items-center px-5 py-3 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors"
           >
             Continue to Login
           </Link>
@@ -87,7 +87,7 @@ export function RegisterPage() {
     <section className="max-w-md mx-auto my-12 px-4">
       <div className="rounded-2xl bg-white border border-slate-200 shadow-sm p-8 space-y-6">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-brand-violet text-sm font-semibold">
+          <div className="inline-flex items-center gap-2 text-brand-primary text-sm font-semibold">
             <UserPlus className="w-4 h-4" />
             Join Venuvia
           </div>
@@ -218,7 +218,7 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 rounded-xl bg-brand-violet hover:bg-violet-800 text-white text-sm font-semibold transition-colors disabled:opacity-60"
+            className="w-full py-3 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors disabled:opacity-60"
           >
             {submitting ? 'Creating Account...' : 'Create Account'}
           </button>
@@ -228,7 +228,7 @@ export function RegisterPage() {
           Already have an account?{' '}
           <Link
             to="/login"
-            className="font-semibold text-brand-violet hover:underline"
+            className="font-semibold text-brand-primary hover:underline"
           >
             Login here
           </Link>

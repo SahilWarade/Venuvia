@@ -109,11 +109,11 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
             </div>
             <div className="text-xs text-brand-muted space-y-1">
               <p className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-brand-violet" />
+                <MapPin className="w-3.5 h-3.5 text-brand-primary" />
                 {event.venue}
               </p>
               <p className="flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-brand-violet" />
+                <Calendar className="w-3.5 h-3.5 text-brand-primary" />
                 {formatEventDateTime(event.dateTime)}
               </p>
             </div>
@@ -161,7 +161,7 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
                 <Link
                   to="/bookings"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl bg-brand-violet hover:bg-violet-800 text-white text-sm font-semibold"
+                  className="px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold"
                 >
                   View My Bookings
                 </Link>
@@ -228,11 +228,11 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
                 </p>
               )}
 
-              <div className="flex items-center justify-between pt-3 border-t border-slate-200">
+              <div className="flex items-center justify-between pt-3 border-t border-brand-border">
                 <span className="text-sm font-medium text-brand-muted">
                   Total Payable
                 </span>
-                <span className="text-2xl font-extrabold text-brand-violet">
+                <span className="text-2xl font-extrabold text-brand-primary">
                   {formatInr(totalAmount)}
                 </span>
               </div>
@@ -242,14 +242,14 @@ export function BookingModal({ event, onClose, onBooked }: BookingModalProps) {
                   type="button"
                   onClick={onClose}
                   disabled={submitting}
-                  className="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-brand-navy hover:bg-slate-50"
+                  className="px-4 py-2.5 rounded-xl border border-brand-border text-sm font-medium text-brand-navy hover:bg-stone-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={!isValidCount || submitting}
-                  className="px-5 py-2.5 rounded-xl bg-brand-violet hover:bg-violet-800 text-white text-sm font-semibold transition-colors disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors disabled:opacity-50"
                 >
                   {submitting ? 'Confirming...' : 'Confirm Booking'}
                 </button>

@@ -32,7 +32,7 @@ export function ProtectedRoute({
         </p>
         <Link
           to="/events"
-          className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-violet text-white text-sm font-semibold hover:bg-violet-800 transition-colors"
+          className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primaryHover transition-colors"
         >
           Back to Explore Events
         </Link>

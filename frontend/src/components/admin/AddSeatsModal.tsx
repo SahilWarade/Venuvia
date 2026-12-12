@@ -133,7 +133,7 @@ export function AddSeatsModal({
             )}
           </div>
 
-          <div className="rounded-xl bg-violet-50 border border-violet-200 px-4 py-3 text-sm text-brand-violet font-semibold">
+          <div className="rounded-xl bg-brand-sage border border-emerald-200 px-4 py-3 text-sm text-brand-primary font-semibold">
             Updated availability: {previewTotal}
           </div>
 
@@ -142,14 +142,14 @@ export function AddSeatsModal({
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-brand-navy hover:bg-slate-50"
+              className="px-4 py-2.5 rounded-xl border border-brand-border text-sm font-medium text-brand-navy hover:bg-stone-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={!validSeats || submitting}
-              className="px-5 py-2.5 rounded-xl bg-brand-violet hover:bg-violet-800 text-white text-sm font-semibold transition-colors disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors disabled:opacity-50"
             >
               {submitting ? 'Updating...' : 'Confirm Seats'}
             </button>

@@ -39,8 +39,8 @@ export function ConfirmDialog({
 
   const confirmClasses =
     variant === 'danger'
-      ? 'bg-brand-error hover:bg-red-700 text-white'
-      : 'bg-brand-violet hover:bg-violet-800 text-white';
+      ? 'bg-brand-error hover:bg-red-800 text-white'
+      : 'bg-brand-primary hover:bg-brand-primaryHover text-white';
 
   return (
     <div

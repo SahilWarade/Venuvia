@@ -22,18 +22,18 @@ const CATEGORY_STYLES: Record<
   string,
   { bg: string; icon: typeof Music; accent: string }
 > = {
-  Concert: { bg: 'bg-violet-950', icon: Music, accent: 'text-brand-amber' },
-  Conference: { bg: 'bg-slate-900', icon: Cpu, accent: 'text-sky-300' },
+  Concert: { bg: 'bg-[#115E46]', icon: Music, accent: 'text-amber-300' },
+  Conference: { bg: 'bg-[#1C383B]', icon: Cpu, accent: 'text-amber-200' },
   Theatre: {
-    bg: 'bg-indigo-950',
+    bg: 'bg-[#6B212D]',
     icon: Clapperboard,
-    accent: 'text-amber-300',
+    accent: 'text-amber-200',
   },
-  Comedy: { bg: 'bg-purple-950', icon: Laugh, accent: 'text-brand-amber' },
-  Festival: { bg: 'bg-emerald-950', icon: Utensils, accent: 'text-amber-300' },
-  Sports: { bg: 'bg-zinc-900', icon: Trophy, accent: 'text-emerald-300' },
-  Workshop: { bg: 'bg-slate-800', icon: Sparkles, accent: 'text-violet-300' },
-  Other: { bg: 'bg-brand-navy', icon: Tag, accent: 'text-slate-300' },
+  Comedy: { bg: 'bg-[#8C4A19]', icon: Laugh, accent: 'text-amber-100' },
+  Festival: { bg: 'bg-[#1E4D3B]', icon: Utensils, accent: 'text-amber-300' },
+  Sports: { bg: 'bg-[#29352E]', icon: Trophy, accent: 'text-emerald-200' },
+  Workshop: { bg: 'bg-[#46542B]', icon: Sparkles, accent: 'text-amber-200' },
+  Other: { bg: 'bg-brand-navy', icon: Tag, accent: 'text-stone-300' },
 };
 
 interface EventCardProps {
@@ -53,7 +53,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
       case 'PAST':
         return {
           label: 'Event Ended',
-          classes: 'bg-slate-100 text-slate-700',
+          classes: 'bg-stone-100 text-stone-700 border border-stone-200',
         };
       case 'SOLD_OUT':
         return {
@@ -68,7 +68,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
       default:
         return {
           label: 'Booking Open',
-          classes: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
+          classes: 'bg-brand-sage text-brand-primary border border-emerald-200',
         };
     }
   })();
@@ -81,16 +81,16 @@ export function EventCard({ event, onBook }: EventCardProps) {
         : 'Book Now';
 
   return (
-    <article className="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+    <article className="rounded-2xl bg-white border border-brand-border shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
       {event.imageUrl && !imageError ? (
-        <div className="relative h-40 bg-slate-100">
+        <div className="relative h-40 bg-stone-100">
           <img
             src={event.imageUrl}
             alt={event.name}
             onError={() => setImageError(true)}
             className="w-full h-full object-cover"
           />
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-brand-navy text-xs font-semibold shadow-sm">
+          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-surface/95 text-brand-navy text-xs font-semibold shadow-sm">
             {event.category}
           </span>
         </div>
@@ -102,12 +102,12 @@ export function EventCard({ event, onBook }: EventCardProps) {
             <span className="px-2.5 py-1 rounded-full bg-white/15 text-xs font-semibold">
               {event.category}
             </span>
-            <span className="text-[11px] font-mono text-slate-300">
+            <span className="text-[11px] font-mono text-stone-200">
               {event.eventCode}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-300">Venuvia Live Pass</span>
+            <span className="text-xs text-stone-200">Venuvia Live Pass</span>
             <CategoryIcon className={`w-7 h-7 ${style.accent}`} />
           </div>
         </div>
@@ -134,17 +134,17 @@ export function EventCard({ event, onBook }: EventCardProps) {
 
           <div className="space-y-1.5 pt-1 text-xs text-brand-muted">
             <div className="flex items-center gap-2">
-              <MapPin className="w-3.5 h-3.5 text-brand-violet shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-brand-primary shrink-0" />
               <span className="truncate">{event.venue}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Calendar className="w-3.5 h-3.5 text-brand-violet shrink-0" />
+              <Calendar className="w-3.5 h-3.5 text-brand-primary shrink-0" />
               <span>{formatEventDateTime(event.dateTime)}</span>
             </div>
           </div>
         </div>
 
-        <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+        <div className="pt-3 border-t border-brand-border flex items-center justify-between gap-3">
           <div>
             <p className="text-lg font-extrabold text-brand-navy">
               {formatInr(event.ticketPrice)}
@@ -157,7 +157,7 @@ export function EventCard({ event, onBook }: EventCardProps) {
             type="button"
             disabled={disabled}
             onClick={() => onBook(event)}
-            className="px-4 py-2.5 rounded-xl bg-brand-violet hover:bg-violet-800 text-white text-sm font-semibold transition-colors disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed"
+            className="px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed"
           >
             {buttonLabel}
           </button>

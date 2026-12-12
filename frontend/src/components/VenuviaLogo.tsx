@@ -7,17 +7,17 @@ export function VenuviaLogo({ className = 'w-8 h-8' }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="40" height="40" rx="10" fill="#6D28D9" />
-      <circle cx="6" cy="20" r="2.5" fill="#F8FAFC" />
-      <circle cx="34" cy="20" r="2.5" fill="#F8FAFC" />
+      <rect width="40" height="40" rx="10" fill="#115E46" />
+      <circle cx="6" cy="20" r="2.5" fill="#FBF9F5" />
+      <circle cx="34" cy="20" r="2.5" fill="#FBF9F5" />
       <path
         d="M12 12L20 29L28 12"
-        stroke="#FFFFFF"
+        stroke="#FBF9F5"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="20" cy="11" r="2.2" fill="#FBBF24" />
+      <circle cx="20" cy="11" r="2.2" fill="#D97706" />
     </svg>
   );
 }

@@ -90,7 +90,7 @@ export function MyBookingsPage() {
         </div>
         <Link
           to="/events"
-          className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-brand-violet hover:bg-violet-800 text-white text-sm font-semibold"
+          className="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold"
         >
           Browse More Events
         </Link>
@@ -143,7 +143,7 @@ export function MyBookingsPage() {
           </p>
           <Link
             to="/events"
-            className="inline-flex items-center px-4 py-2.5 rounded-xl bg-brand-violet text-white text-sm font-semibold hover:bg-violet-800"
+            className="inline-flex items-center px-4 py-2.5 rounded-xl bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primaryHover"
           >
             Explore Events
           </Link>
@@ -183,17 +183,17 @@ export function MyBookingsPage() {
                     {booking.event && (
                       <>
                         <span className="inline-flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-brand-violet" />
+                          <MapPin className="w-3.5 h-3.5 text-brand-primary" />
                           {booking.event.venue}
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-brand-violet" />
+                          <Calendar className="w-3.5 h-3.5 text-brand-primary" />
                           {formatEventDateTime(booking.event.dateTime)}
                         </span>
                       </>
                     )}
                     <span className="inline-flex items-center gap-1.5">
-                      <Ticket className="w-3.5 h-3.5 text-brand-violet" />
+                      <Ticket className="w-3.5 h-3.5 text-brand-primary" />
                       {booking.tickets}{' '}
                       {booking.tickets === 1 ? 'ticket' : 'tickets'}
                     </span>

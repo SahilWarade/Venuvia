@@ -26,12 +26,12 @@ export function Navbar() {
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
       isActive
-        ? 'bg-violet-50 text-brand-violet font-semibold'
-        : 'text-brand-navy hover:bg-slate-100'
+        ? 'bg-brand-sage text-brand-primary font-semibold'
+        : 'text-brand-navy hover:bg-stone-100'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <header className="sticky top-0 z-40 bg-brand-surface/95 backdrop-blur border-b border-brand-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="h-16 flex items-center justify-between gap-4">
           <Link
@@ -77,8 +77,8 @@ export function Navbar() {
           <div className="hidden md:flex items-center gap-3">
             {isAuthenticated && user ? (
               <>
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-sm text-brand-navy">
-                  <UserCircle2 className="w-4 h-4 text-brand-violet" />
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-100 border border-brand-border text-sm text-brand-navy">
+                  <UserCircle2 className="w-4 h-4 text-brand-primary" />
                   <span className="font-medium max-w-[140px] truncate">
                     {user.name}
                   </span>
@@ -91,7 +91,7 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-medium text-brand-navy hover:bg-slate-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-brand-border bg-white text-sm font-medium text-brand-navy hover:bg-stone-100 transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
                   Logout
@@ -101,13 +101,13 @@ export function Navbar() {
               <>
                 <Link
                   to="/login"
-                  className="px-4 py-2 rounded-lg text-sm font-semibold text-brand-navy hover:bg-slate-100 transition-colors"
+                  className="px-4 py-2 rounded-lg text-sm font-semibold text-brand-navy hover:bg-stone-100 transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 rounded-lg bg-brand-violet text-white text-sm font-semibold hover:bg-violet-800 transition-colors shadow-sm"
+                  className="px-4 py-2 rounded-lg bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primaryHover transition-colors shadow-sm"
                 >
                   Register
                 </Link>
@@ -186,7 +186,7 @@ export function Navbar() {
                   <Link
                     to="/register"
                     onClick={() => setMobileOpen(false)}
-                    className="px-3 py-2 rounded-lg bg-brand-violet text-white text-sm font-semibold text-center"
+                    className="px-3 py-2 rounded-lg bg-brand-primary text-white text-sm font-semibold text-center"
                   >
                     Register
                   </Link>

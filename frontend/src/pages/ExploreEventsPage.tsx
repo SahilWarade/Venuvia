@@ -109,10 +109,10 @@ export function ExploreEventsPage() {
 
       <form
         onSubmit={handleApplyFilters}
-        className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm space-y-4"
+        className="rounded-2xl bg-white border border-brand-border p-5 shadow-sm space-y-4"
       >
         <div className="flex items-center gap-2 text-sm font-semibold text-brand-navy">
-          <SlidersHorizontal className="w-4 h-4 text-brand-violet" />
+          <SlidersHorizontal className="w-4 h-4 text-brand-primary" />
           Search & Filter Events
         </div>
 
@@ -263,14 +263,14 @@ export function ExploreEventsPage() {
             <button
               type="button"
               onClick={handleClearFilters}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-sm font-medium text-brand-navy hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-brand-border text-sm font-medium text-brand-navy hover:bg-stone-50"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Clear all filters
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-brand-violet hover:bg-violet-800 text-white text-sm font-semibold transition-colors"
+              className="px-5 py-2 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors"
             >
               Apply Filters
             </button>
@@ -319,7 +319,7 @@ export function ExploreEventsPage() {
           <button
             type="button"
             onClick={handleClearFilters}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-violet text-white text-sm font-semibold hover:bg-violet-800"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-primary text-white text-sm font-semibold hover:bg-brand-primaryHover"
           >
             Reset Filters
           </button>
