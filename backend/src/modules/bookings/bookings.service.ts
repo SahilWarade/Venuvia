@@ -32,20 +32,24 @@ export function toBookingDto(booking: Booking): BookingDto {
 function isRetryableTransactionError(error: unknown): boolean {
   if (
     error instanceof Prisma.PrismaClientKnownRequestError &&
-    error.code === 'P2034'
+    (error.code === 'P2034' || error.code === 'P2028')
   ) {
     return true;
   }
   if (error instanceof Error) {
     const msg = error.message.toLowerCase();
-    return msg.includes('sqlite_busy') || msg.includes('database is locked');
+    return (
+      msg.includes('sqlite_busy') ||
+      msg.includes('database is locked') ||
+      msg.includes('unable to start a transaction')
+    );
   }
   return false;
 }
 
 export async function runWithSqliteRetry<T>(
   operation: () => Promise<T>,
-  maxAttempts = 5
+  maxAttempts = 10
 ): Promise<T> {
   let attempt = 0;
   while (true) {
@@ -56,7 +60,7 @@ export async function runWithSqliteRetry<T>(
       if (!isRetryableTransactionError(error) || attempt >= maxAttempts) {
         throw error;
       }
-      await new Promise((resolve) => setTimeout(resolve, 15 * attempt));
+      await new Promise((resolve) => setTimeout(resolve, 25 * attempt));
     }
   }
 }
@@ -74,7 +78,8 @@ export async function bookTickets(
   const now = getNow();
 
   return runWithSqliteRetry(() =>
-    prisma.$transaction(async (tx) => {
+    prisma.$transaction(
+      async (tx) => {
       const updated = await tx.event.updateMany({
         where: {
           id: eventId,
@@ -131,7 +136,9 @@ export async function bookTickets(
         booking: toBookingDto(booking),
         event: toEventDto(event),
       };
-    })
+    },
+    { maxWait: 5000, timeout: 10000 }
+    )
   );
 }
 
@@ -166,7 +173,8 @@ export async function cancelBooking(
   const now = getNow();
 
   return runWithSqliteRetry(() =>
-    prisma.$transaction(async (tx) => {
+    prisma.$transaction(
+      async (tx) => {
       const existing = await tx.booking.findUnique({
         where: { id: bookingId },
         include: { event: true },
@@ -231,6 +239,8 @@ export async function cancelBooking(
         booking: toBookingDto(updatedBooking),
         event: toEventDto(updatedEvent),
       };
-    })
+    },
+    { maxWait: 5000, timeout: 10000 }
+    )
   );
 }

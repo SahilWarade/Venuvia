@@ -196,7 +196,11 @@ The Git history demonstrates genuine Red-Green-Refactor cycles across backend an
 
 ## 13. Application Demo & Screenshots
 
-- **Full-Stack Walkthrough Video:** [venuvia-demo.mp4](./demo/venuvia-demo.mp4) (1280×720 MP4 covering registration, login, event discovery, filtering, booking, cancellation, admin CRUD, seat additions, and mobile layout)
+### Live Walkthrough Preview (Plays Inline)
+
+![Venuvia Full-Stack Demo](./demo/venuvia-demo.gif)
+
+- **Full HD Video File:** [venuvia-demo.mp4](./demo/venuvia-demo.mp4) (`1280×720` H.264 MP4 covering registration, login, event discovery, filtering, booking, cancellation, admin CRUD, seat additions, and mobile layout)
 
 | Landing Page | Registration Page |
 |---|---|
