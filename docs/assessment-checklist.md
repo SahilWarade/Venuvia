@@ -63,9 +63,9 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 
 | Deliverable | Location | Verification | Status |
 |---|---|---|---|
-| Genuine Red-Green-Refactor TDD commit history | Git log | `git log --stat` | In Progress |
-| AI Co-authored-by trailers on AI-assisted commits | Git log | `git log` | In Progress |
-| Comprehensive `README.md` with `My AI Usage` section | `README.md` | Manual + checklist review | Pending (Phase 9) |
-| Genuine test report & measured coverage | `reports/` | Generated from actual test runs | Pending (Phase 9) |
-| Application screenshots | `screenshots/` | Captured from running app | Pending (Phase 9) |
-| Original AI conversation histories | `prompts/` | Exported raw session logs / links | Pending (Phase 9) |
+| Genuine Red-Green-Refactor TDD commit history | Git log | `git log --stat` | Done |
+| AI Co-authored-by trailers on AI-assisted commits | Git log | `git log` | Done |
+| Comprehensive `README.md` with `My AI Usage` section | `README.md` | Verified against Section 16 | Done (review/personalize before submission) |
+| Genuine test report & measured coverage | `reports/` | Generated from actual test runs (62 backend + 14 frontend) | Done |
+| Application screenshots | `screenshots/` | Captured from live app (10 screens; `/login` withheld by host privacy guard) | Done |
+| Original AI conversation histories | `prompts/` | Instructions & index in `prompts/README.md` (copy final session log after wrap-up) | Pending post-session copy |
