@@ -39,9 +39,10 @@ const CATEGORY_STYLES: Record<
 interface EventCardProps {
   event: EventItem;
   onBook: (event: EventItem) => void;
+  onViewDetails?: (event: EventItem) => void;
 }
 
-export function EventCard({ event, onBook }: EventCardProps) {
+export function EventCard({ event, onBook, onViewDetails }: EventCardProps) {
   const [imageError, setImageError] = useState(false);
   const availability = getEventAvailability(event);
   const disabled = availability === 'SOLD_OUT' || availability === 'PAST';
@@ -153,14 +154,25 @@ export function EventCard({ event, onBook }: EventCardProps) {
               {event.seatsAvailable} seats left
             </p>
           </div>
-          <button
-            type="button"
-            disabled={disabled}
-            onClick={() => onBook(event)}
-            className="px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed"
-          >
-            {buttonLabel}
-          </button>
+          <div className="flex items-center gap-2">
+            {onViewDetails && (
+              <button
+                type="button"
+                onClick={() => onViewDetails(event)}
+                className="px-3 py-2.5 rounded-xl border border-brand-border text-xs font-semibold text-brand-navy hover:bg-stone-50 transition-colors"
+              >
+                Details
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => onBook(event)}
+              className="px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors disabled:bg-stone-200 disabled:text-stone-500 disabled:cursor-not-allowed"
+            >
+              {buttonLabel}
+            </button>
+          </div>
         </div>
       </div>
     </article>

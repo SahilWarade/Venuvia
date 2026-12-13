@@ -90,13 +90,20 @@ export async function createEvent(input: CreateEventInput): Promise<EventDto> {
   }
 }
 
-export async function listUpcomingEvents(): Promise<EventDto[]> {
+export async function listUpcomingEvents(options?: {
+  includePast?: boolean;
+}): Promise<EventDto[]> {
+  const includePast = options?.includePast ?? false;
   const events = await prisma.event.findMany({
     where: {
       deletedAt: null,
-      dateTime: {
-        gt: getNow(),
-      },
+      ...(includePast
+        ? {}
+        : {
+            dateTime: {
+              gt: getNow(),
+            },
+          }),
     },
     orderBy: {
       dateTime: 'asc',

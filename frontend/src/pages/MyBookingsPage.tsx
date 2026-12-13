@@ -1,6 +1,7 @@
 import {
   AlertCircle,
   Calendar,
+  CheckCircle2,
   MapPin,
   Ticket,
   TicketX,
@@ -19,6 +20,7 @@ export function MyBookingsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [successNotice, setSuccessNotice] = useState<string | null>(null);
   const [cancelTarget, setCancelTarget] = useState<BookingItem | null>(null);
   const [cancelling, setCancelling] = useState(false);
 
@@ -54,6 +56,7 @@ export function MyBookingsPage() {
     if (!token || !cancelTarget) return;
     setCancelling(true);
     setActionError(null);
+    setSuccessNotice(null);
     try {
       const res = await bookingsApi.cancel(token, cancelTarget.id);
       setBookings((prev) =>
@@ -62,6 +65,9 @@ export function MyBookingsPage() {
             ? { ...res.booking, event: res.event }
             : b
         )
+      );
+      setSuccessNotice(
+        `Booking cancelled and ${cancelTarget.tickets} ${cancelTarget.tickets === 1 ? 'seat' : 'seats'} restored.`
       );
       setCancelTarget(null);
     } catch (err) {
@@ -95,6 +101,16 @@ export function MyBookingsPage() {
           Browse More Events
         </Link>
       </div>
+
+      {successNotice && (
+        <div
+          role="status"
+          className="rounded-xl bg-brand-sage border border-emerald-200 px-4 py-3 text-sm text-brand-primary flex items-center gap-2"
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>{successNotice}</span>
+        </div>
+      )}
 
       {actionError && (
         <div

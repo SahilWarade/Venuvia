@@ -1,6 +1,7 @@
 import {
   AlertCircle,
   CalendarPlus,
+  CheckCircle2,
   Edit3,
   PlusCircle,
   Trash2,
@@ -24,6 +25,8 @@ export function AdminDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [successNotice, setSuccessNotice] = useState<string | null>(null);
+  const [includePast, setIncludePast] = useState(false);
 
   const [formOpen, setFormOpen] = useState(false);
   const [editingEvent, setEditingEvent] = useState<EventItem | null>(null);
@@ -36,7 +39,7 @@ export function AdminDashboardPage() {
     setLoading(true);
     setError(null);
     try {
-      const res = await eventsApi.list(token);
+      const res = await eventsApi.list(token, includePast);
       setEvents(res.events);
     } catch (err) {
       if (err instanceof ApiClientError) {
@@ -47,7 +50,7 @@ export function AdminDashboardPage() {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, includePast]);
 
   useEffect(() => {
     void loadEvents();
@@ -69,10 +72,12 @@ export function AdminDashboardPage() {
             new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime()
         )
       );
+      setSuccessNotice(`Created "${savedEvent.name}" (${savedEvent.eventCode}).`);
     } else {
       setEvents((prev) =>
         prev.map((ev) => (ev.id === savedEvent.id ? savedEvent : ev))
       );
+      setSuccessNotice(`Updated "${savedEvent.name}".`);
     }
   };
 
@@ -80,15 +85,20 @@ export function AdminDashboardPage() {
     setEvents((prev) =>
       prev.map((ev) => (ev.id === updatedEvent.id ? updatedEvent : ev))
     );
+    setSuccessNotice(
+      `Updated seat capacity for "${updatedEvent.name}" to ${updatedEvent.seatsAvailable} seats.`
+    );
   };
 
   const handleConfirmDelete = async () => {
     if (!token || !deleteTarget) return;
     setDeleting(true);
     setActionError(null);
+    setSuccessNotice(null);
     try {
       await eventsApi.delete(token, deleteTarget.id);
       setEvents((prev) => prev.filter((ev) => ev.id !== deleteTarget.id));
+      setSuccessNotice(`Removed "${deleteTarget.name}" from active listings.`);
       setDeleteTarget(null);
     } catch (err) {
       if (err instanceof ApiClientError) {
@@ -115,17 +125,28 @@ export function AdminDashboardPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setEditingEvent(null);
-            setFormOpen(true);
-          }}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors shadow-sm"
-        >
-          <CalendarPlus className="w-4 h-4" />
-          Add Event
-        </button>
+        <div className="flex flex-wrap items-center gap-4">
+          <label className="inline-flex items-center gap-2 text-sm text-brand-navy cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={includePast}
+              onChange={(e) => setIncludePast(e.target.checked)}
+              className="rounded border-brand-border text-brand-primary focus:ring-brand-primary"
+            />
+            Show past events
+          </label>
+          <button
+            type="button"
+            onClick={() => {
+              setEditingEvent(null);
+              setFormOpen(true);
+            }}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-sm font-semibold transition-colors shadow-sm"
+          >
+            <CalendarPlus className="w-4 h-4" />
+            Add Event
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -154,6 +175,16 @@ export function AdminDashboardPage() {
           </p>
         </div>
       </div>
+
+      {successNotice && (
+        <div
+          role="status"
+          className="rounded-xl bg-brand-sage border border-emerald-200 px-4 py-3 text-sm text-brand-primary flex items-center gap-2"
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>{successNotice}</span>
+        </div>
+      )}
 
       {actionError && (
         <div

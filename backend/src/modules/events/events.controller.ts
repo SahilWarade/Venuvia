@@ -1,3 +1,4 @@
+import { Role } from '@prisma/client';
 import type { NextFunction, Request, Response } from 'express';
 import {
   addSeatsToEvent,
@@ -33,12 +34,14 @@ export async function createEventHandler(
 }
 
 export async function listEventsHandler(
-  _req: Request,
+  req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> {
   try {
-    const events = await listUpcomingEvents();
+    const includePast =
+      req.user?.role === Role.ADMIN && req.query.includePast === 'true';
+    const events = await listUpcomingEvents({ includePast });
 
     res.status(200).json({
       success: true,

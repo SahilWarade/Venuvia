@@ -73,8 +73,9 @@ export const authApi = {
 };
 
 export const eventsApi = {
-  list(token: string) {
-    return request<{ events: EventItem[] }>('/events', { token });
+  list(token: string, includePast = false) {
+    const path = includePast ? '/events?includePast=true' : '/events';
+    return request<{ events: EventItem[] }>(path, { token });
   },
   search(token: string, params: EventSearchParams) {
     const query = new URLSearchParams();

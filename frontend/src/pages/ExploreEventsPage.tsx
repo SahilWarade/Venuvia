@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BookingModal } from '../components/BookingModal';
 import { EventCard } from '../components/EventCard';
+import { EventDetailsModal } from '../components/EventDetailsModal';
 import { SkeletonCard } from '../components/ui/SkeletonCard';
 import { useAuth } from '../context/AuthContext';
 import { ApiClientError, eventsApi } from '../services/api';
@@ -24,7 +25,7 @@ const EMPTY_FILTERS: EventSearchParams = {
 
 export function ExploreEventsPage() {
   const { token } = useAuth();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get('category') ?? '';
 
   const [filters, setFilters] = useState<EventSearchParams>({
@@ -35,6 +36,7 @@ export function ExploreEventsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+  const [detailsEvent, setDetailsEvent] = useState<EventItem | null>(null);
 
   const loadEvents = useCallback(
     async (activeFilters: EventSearchParams) => {
@@ -78,6 +80,9 @@ export function ExploreEventsPage() {
 
   const handleClearFilters = () => {
     setFilters(EMPTY_FILTERS);
+    if (searchParams.has('category')) {
+      setSearchParams({});
+    }
     void loadEvents(EMPTY_FILTERS);
   };
 
@@ -331,10 +336,17 @@ export function ExploreEventsPage() {
               key={event.id}
               event={event}
               onBook={(ev) => setSelectedEvent(ev)}
+              onViewDetails={(ev) => setDetailsEvent(ev)}
             />
           ))}
         </div>
       )}
+
+      <EventDetailsModal
+        event={detailsEvent}
+        onClose={() => setDetailsEvent(null)}
+        onBook={(ev) => setSelectedEvent(ev)}
+      />
 
       <BookingModal
         event={selectedEvent}
