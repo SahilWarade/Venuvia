@@ -67,5 +67,5 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 | AI Co-authored-by trailers on AI-assisted commits | Git log | `git log` | Done |
 | Comprehensive `README.md` with `My AI Usage` section | `README.md` | Verified against Section 16 | Done (review/personalize before submission) |
 | Genuine test report & measured coverage | `reports/` | Generated from actual test runs (66 backend + 18 frontend = 84 passed + live E2E) | Done |
-| Application screenshots | `screenshots/` | Captured from live app (10 screens; `/login` withheld by host privacy guard) | Done |
+| Application screenshots & demo video | `screenshots/`, `demo/venuvia-demo.mp4` | Captured from live app (all 11 screens + full-stack MP4 walkthrough) | Done |
 | Original AI conversation histories | `prompts/` | Instructions & index in `prompts/README.md` (copy final session log after wrap-up) | Pending post-session copy |

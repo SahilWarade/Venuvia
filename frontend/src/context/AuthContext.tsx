@@ -54,6 +54,7 @@ interface AuthContextValue {
   user: User | null;
   isAuthenticated: boolean;
   isAdmin: boolean;
+  explicitLogout: boolean;
   login: (email: string, password: string) => Promise<User>;
   register: (name: string, email: string, password: string) => Promise<User>;
   logout: () => void;
@@ -63,11 +64,13 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [auth, setAuth] = useState<AuthState>(() => readStoredAuth());
+  const [explicitLogout, setExplicitLogout] = useState(false);
 
   const login = useCallback(async (email: string, password: string) => {
     const { token, user } = await authApi.login({ email, password });
     localStorage.setItem(TOKEN_STORAGE_KEY, token);
     localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(user));
+    setExplicitLogout(false);
     setAuth({ token, user });
     return user;
   }, []);
@@ -83,6 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     localStorage.removeItem(USER_STORAGE_KEY);
+    setExplicitLogout(true);
     setAuth({ token: null, user: null });
   }, []);
 
@@ -92,11 +96,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       user: auth.user,
       isAuthenticated: Boolean(auth.token && auth.user),
       isAdmin: auth.user?.role === 'ADMIN',
+      explicitLogout,
       login,
       register,
       logout,
     }),
-    [auth, login, register, logout]
+    [auth, explicitLogout, login, register, logout]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

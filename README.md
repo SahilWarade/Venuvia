@@ -182,7 +182,7 @@ npm run build
 ### Actual Test Execution Summary (2026-12-13)
 
 - **Backend:** **14 test files passed | 66 / 66 tests passed** (`93.94%` statements, `93.94%` lines, `93.10%` functions, `88.38%` branches)
-- **Frontend:** **6 test files passed | 18 / 18 tests passed** (`91.63%` statements, `91.63%` lines, `75.80%` functions, `78.08%` branches)
+- **Frontend:** **6 test files passed | 18 / 18 tests passed** (`91.62%` statements, `91.62%` lines, `75.80%` functions, `77.88%` branches)
 - **Combined Automated Tests:** **20 test files passed | 84 / 84 tests passed** (plus live full-stack browser E2E verification across customer & admin workflows)
 - Full breakdown & JSON artifacts: [test-report.md](file:///C:/Users/SW/.gemini/antigravity/scratch/venuvia/reports/test-report.md)
 
@@ -194,29 +194,33 @@ The Git history demonstrates genuine Red-Green-Refactor cycles across backend an
 - Controllable time ([clock.ts](file:///C:/Users/SW/.gemini/antigravity/scratch/venuvia/backend/src/utils/clock.ts)) and isolated `test.db` safeguards ([db.ts](file:///C:/Users/SW/.gemini/antigravity/scratch/venuvia/backend/tests/helpers/db.ts)) keep tests deterministic and safe.
 - All AI-assisted commits carry `Co-authored-by:` trailers.
 
-## 13. Application Screenshots
+## 13. Application Demo & Screenshots
+
+- **Full-Stack Walkthrough Video:** [venuvia-demo.mp4](./demo/venuvia-demo.mp4) (1280×720 MP4 covering registration, login, event discovery, filtering, booking, cancellation, admin CRUD, seat additions, and mobile layout)
 
 | Landing Page | Registration Page |
 |---|---|
 | ![Landing Page](./screenshots/01-landing-page.png) | ![Registration Page](./screenshots/02-register-page.png) |
 
-| Explore Events | Search & Filtering |
+| Login Page | Explore Events |
 |---|---|
-| ![Explore Events](./screenshots/04-explore-events.png) | ![Search & Filter](./screenshots/05-search-filter.png) |
+| ![Login Page](./screenshots/03-login-page.png) | ![Explore Events](./screenshots/04-explore-events.png) |
 
-| Booking Modal | Booking Confirmed |
+| Search & Filtering | Booking Modal |
 |---|---|
-| ![Booking Modal](./screenshots/06-booking-modal.png) | ![Booking Confirmed](./screenshots/07-booking-confirmed.png) |
+| ![Search & Filter](./screenshots/05-search-filter.png) | ![Booking Modal](./screenshots/06-booking-modal.png) |
 
-| My Bookings | Admin Dashboard |
+| Booking Confirmed | My Bookings |
 |---|---|
-| ![My Bookings](./screenshots/08-my-bookings.png) | ![Admin Dashboard](./screenshots/09-admin-dashboard.png) |
+| ![Booking Confirmed](./screenshots/07-booking-confirmed.png) | ![My Bookings](./screenshots/08-my-bookings.png) |
 
-| Edit Event Modal | Mobile Responsive (`390×844`) |
+| Admin Dashboard | Edit Event Modal |
 |---|---|
-| ![Edit Event Modal](./screenshots/10-admin-event-modal.png) | ![Mobile Responsive](./screenshots/11-mobile-responsive.png) |
+| ![Admin Dashboard](./screenshots/09-admin-dashboard.png) | ![Edit Event Modal](./screenshots/10-admin-event-modal.png) |
 
-*(Note: The `/login` screenshot was withheld automatically by the browser automation host's sensitive-page privacy safeguard and can be captured manually at `http://localhost:5173/login` if needed.)*
+| Mobile Responsive (`390×844`) |
+|---|
+| ![Mobile Responsive](./screenshots/11-mobile-responsive.png) |
 
 ---
 

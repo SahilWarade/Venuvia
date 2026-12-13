@@ -63,10 +63,10 @@
 
 | Metric | Coverage |
 |---|---|
-| Statements | **91.63%** |
-| Lines | **91.63%** |
+| Statements | **91.62%** |
+| Lines | **91.62%** |
 | Functions | **75.80%** |
-| Branches | **78.08%** |
+| Branches | **77.88%** |
 
 ### Breakdown by Suite
 
