@@ -19,10 +19,10 @@
 ## 2. Features
 
 - **JWT Authentication & Role-Based Access Control:** Separate `CUSTOMER` and `ADMIN` roles enforced on the backend; registration always assigns `CUSTOMER` and prevents privilege escalation.
-- **Event Catalogue & Multi-Filter Search:** Browse upcoming non-deleted events sorted chronologically, or filter simultaneously by `name`, `venue`, `category`, `startDate`, `endDate`, `minPrice`, and `maxPrice`.
+- **Event Catalogue & Multi-Filter Search:** Browse upcoming non-deleted events sorted chronologically, inspect full details in an accessible Event Details modal, or filter simultaneously by `name`, `venue`, `category`, `startDate`, `endDate`, `minPrice`, and `maxPrice`.
 - **Transactional Ticket Booking:** Atomic conditional seat updates inside database transactions prevent overselling under concurrent requests while locking `totalPrice` at purchase time.
-- **Pre-Event Cancellation & Seat Restoration:** Booking owners can cancel `CONFIRMED` bookings prior to event start with atomic double-cancellation protection and instant seat restoration.
-- **Administrator Dashboard:** Live metrics derived from real event data, event creation/editing modals, capacity addition (`add-seats`) with live preview, and soft deletion preserving historical booking records.
+- **Pre-Event Cancellation & Seat Restoration:** Booking owners can cancel `CONFIRMED` bookings prior to event start with atomic double-cancellation protection, instant seat restoration, and clear status notices.
+- **Administrator Dashboard:** Live metrics derived from real event data, event creation/editing modals, capacity addition (`add-seats`) with live preview, optional past-events inspection (`?includePast=true`), and soft deletion preserving historical booking records.
 - **Responsive Design:** Tailored **Deep Forest Emerald, Warm Cream & Copper Amber** UI supporting desktop, tablet, and mobile viewports.
 
 ## 3. User Roles
@@ -179,10 +179,11 @@ npm run test:coverage
 npm run build
 ```
 
-### Actual Test Execution Summary (2026-12-12)
+### Actual Test Execution Summary (2026-12-13)
 
-- **Backend:** **12 test files passed | 62 / 62 tests passed** (`93.47%` statements, `93.47%` lines, `93.10%` functions, `87.71%` branches)
-- **Frontend:** **5 test files passed | 14 / 14 tests passed** (`90.78%` statements, `90.78%` lines, `75.00%` functions, `76.63%` branches)
+- **Backend:** **14 test files passed | 66 / 66 tests passed** (`93.94%` statements, `93.94%` lines, `93.10%` functions, `88.38%` branches)
+- **Frontend:** **6 test files passed | 18 / 18 tests passed** (`91.63%` statements, `91.63%` lines, `75.80%` functions, `78.08%` branches)
+- **Combined Automated Tests:** **20 test files passed | 84 / 84 tests passed** (plus live full-stack browser E2E verification across customer & admin workflows)
 - Full breakdown & JSON artifacts: [test-report.md](file:///C:/Users/SW/.gemini/antigravity/scratch/venuvia/reports/test-report.md)
 
 ## 12. TDD Development Workflow

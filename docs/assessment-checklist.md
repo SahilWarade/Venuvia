@@ -66,6 +66,6 @@ This checklist maps every mandatory requirement from the Incubyte TDD Kata (Even
 | Genuine Red-Green-Refactor TDD commit history | Git log | `git log --stat` | Done |
 | AI Co-authored-by trailers on AI-assisted commits | Git log | `git log` | Done |
 | Comprehensive `README.md` with `My AI Usage` section | `README.md` | Verified against Section 16 | Done (review/personalize before submission) |
-| Genuine test report & measured coverage | `reports/` | Generated from actual test runs (62 backend + 14 frontend) | Done |
+| Genuine test report & measured coverage | `reports/` | Generated from actual test runs (66 backend + 18 frontend = 84 passed + live E2E) | Done |
 | Application screenshots | `screenshots/` | Captured from live app (10 screens; `/login` withheld by host privacy guard) | Done |
 | Original AI conversation histories | `prompts/` | Instructions & index in `prompts/README.md` (copy final session log after wrap-up) | Pending post-session copy |
